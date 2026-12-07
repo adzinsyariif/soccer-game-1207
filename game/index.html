@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Lights Cup — 5-a-side Soccer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <header id="scoreboard">
+    <div class="team home-team"><span class="kit-dot home-dot"></span><span class="team-name">Harbour Lights</span></div>
+    <div class="score-box"><span id="home-score">0</span><span class="score-dash">–</span><span id="away-score">0</span></div>
+    <div class="team away-team"><span class="team-name">Gull Rock Rovers</span><span class="kit-dot away-dot"></span></div>
+    <div class="clock-box"><span id="clock">2:00</span><span id="match-state">Kickoff</span></div>
+  </header>
+
+  <div id="stage">
+    <canvas id="pitch" width="1280" height="760"></canvas>
+    <div id="overlay" class="hidden">
+      <div class="panel">
+        <h1 id="overlay-title">Harbour Lights Cup</h1>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button">Kick off</button>
+        <p id="overlay-secondary" class="secondary"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer id="hud">
+    <div class="meters">
+      <div class="meter"><label id="stamina-label">Stamina — 100%</label><div class="bar"><div id="stamina-fill"></div></div></div>
+      <div class="meter"><label>Shot power</label><div class="bar"><div id="charge-fill"></div></div></div>
+    </div>
+    <div class="controls-hint">WASD / arrows move &nbsp;·&nbsp; Shift sprint &nbsp;·&nbsp; hold Space to shoot &nbsp;·&nbsp; X or click to pass &nbsp;·&nbsp; Tab switch player &nbsp;·&nbsp; P pause</div>
+    <div class="buttons">
+      <button id="pause-button" type="button">Pause</button>
+      <button id="restart-button" type="button">Restart</button>
+      <button id="sound-button" type="button">Sound: on</button>
+    </div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

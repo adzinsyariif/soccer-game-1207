@@ -1,0 +1,83 @@
+/* Harbour Lights Cup — page chrome: scoreboard, stage, HUD. The pitch itself is canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0c1f12; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f4f1de;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+#game { width: min(1280px, 100vw); padding: 10px 12px 14px; }
+
+#scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #12351c;
+  border: 1px solid #2c5233;
+  border-radius: 12px;
+  padding: 10px 18px;
+}
+.team { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 19px; flex: 1; }
+.away-team { justify-content: flex-end; }
+.kit-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; flex: none; }
+.home-dot { background: #d93838; }
+.away-dot { background: #0e7c7b; }
+.score-box {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 34px; font-weight: 900; line-height: 1;
+  background: #0a2410; border-radius: 8px; padding: 4px 16px;
+}
+.score-dash { color: #9db8a4; font-size: 22px; }
+.clock-box { display: flex; flex-direction: column; align-items: center; min-width: 76px; }
+#clock { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+#match-state { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #9db8a4; }
+
+#stage { position: relative; margin-top: 10px; border-radius: 12px; overflow: hidden; border: 1px solid #2c5233; }
+canvas#pitch { display: block; width: 100%; height: auto; cursor: crosshair; }
+
+#overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 18, 11, 0.45);
+}
+#overlay.hidden { display: none; }
+/* Kickoff panel docks at the bottom: the formation and the ball stay visible. */
+#overlay.dock-bottom { align-items: flex-end; padding-bottom: 16px; background: rgba(8, 18, 11, 0.25); }
+#overlay.dock-bottom .panel { max-width: 880px; padding: 18px 28px; }
+#overlay.dock-bottom .panel h1 { font-size: 28px; margin-bottom: 6px; }
+#overlay.dock-bottom .panel p { margin-bottom: 12px; font-size: 15px; }
+#overlay.dock-bottom .panel p.secondary { margin-top: 10px; }
+.panel {
+  background: rgba(10, 28, 15, 0.94);
+  border: 1px solid #3f9e4d;
+  border-radius: 16px;
+  padding: 28px 34px;
+  max-width: 620px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+.panel h1 { margin: 0 0 10px; font-size: 34px; }
+.panel p { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: #d8e6da; }
+.panel p.secondary { margin: 14px 0 0; font-size: 13px; color: #9db8a4; }
+button {
+  font: inherit; font-weight: 700; color: #0a2410;
+  background: #ffd94d; border: none; border-radius: 10px;
+  padding: 12px 26px; cursor: pointer;
+}
+button:hover { background: #ffe27a; }
+button:active { transform: translateY(1px); }
+
+#hud { margin-top: 10px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.meters { display: flex; gap: 16px; flex: 1; min-width: 260px; }
+.meter { flex: 1; }
+.meter label { display: block; font-size: 12px; color: #9db8a4; margin-bottom: 4px; }
+.bar { height: 10px; background: #12351c; border-radius: 6px; overflow: hidden; border: 1px solid #2c5233; }
+.bar div { height: 100%; width: 100%; background: #7ee787; transition: width 0.15s linear; }
+#charge-fill { background: #ffb13d; width: 0%; }
+.controls-hint { font-size: 13px; color: #9db8a4; }
+.buttons { display: flex; gap: 8px; margin-left: auto; }
+.buttons button { background: #1d4a28; color: #f4f1de; padding: 9px 16px; border: 1px solid #2c5233; }
+.buttons button:hover { background: #2c5c36; }
+#selftest, #pageerror { font-size: 11px; color: #666; padding: 4px 0; }
